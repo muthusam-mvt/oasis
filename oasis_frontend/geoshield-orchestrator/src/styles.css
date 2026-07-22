@@ -1,0 +1,283 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-cyan-glow: var(--accent-cyan-glow);
+  --color-safe: var(--safe);
+  --color-danger: var(--danger);
+  --color-agent-geo: var(--agent-geo);
+  --color-agent-log: var(--agent-log);
+  --color-agent-proc: var(--agent-proc);
+  --color-grid-line: var(--grid-line);
+
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  /* ---------- LIGHT MODE — Nautical Blueprint & Elevated Cards ---------- */
+  --radius: 0.5rem;
+  --background: #f1f5f9;                       /* slate-100 deeper canvas */
+  --foreground: #0f172a;                       /* slate-900 primary text */
+  --card: #ffffff;                             /* pure white elevated cards */
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0f766e;                          /* deep sonar teal-700 */
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;                        /* slate-200 */
+  --secondary-foreground: #0f172a;
+  --muted: #e2e8f0;
+  --muted-foreground: #475569;                 /* slate-600 subtitles */
+  --accent: #cbd5e1;
+  --accent-foreground: #0f172a;
+  --destructive: #be123c;                      /* rich rose-700 */
+  --destructive-foreground: #ffffff;
+  --border: #cbd5e1;                            /* slate-300 crisp border */
+  --input: #cbd5e1;
+  --ring: #0f766e;
+
+  --surface: #f1f5f9;
+  --surface-2: #ffffff;
+  --surface-3: #e2e8f0;
+  --accent-cyan: #0f766e;                       /* deep sonar teal-700 */
+  --accent-cyan-glow: #14b8a6;
+  --safe: #047857;                              /* rich emerald-700 */
+  --danger: #be123c;                            /* rich rose-700 */
+  --agent-geo: #c2410c;                         /* amber/orange-700 */
+  --agent-log: #0f766e;                         /* deep teal-700 */
+  --agent-proc: #047857;                        /* emerald */
+  --grid-line: #cbd5e1;                         /* grid line */
+
+  --map-bg: #e2e8f0;                           /* nautical blueprint paper backdrop */
+  --land-fill: #cbd5e1;
+  --land-stroke: #94a3b8;
+
+  --neon-glow-cyan:  none;
+  --neon-glow-safe:  none;
+  --neon-glow-danger:none;
+  --card-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04); /* elevated shadow-md */
+}
+
+.dark {
+  /* ---------- DARK MODE — Sonar Teal Command Center ---------- */
+  --background: #020617;                        /* solid bg-slate-950 */
+  --foreground: #f8fafc;                        /* slate-50 primary text */
+  --card: #0f172a;                              /* crisp bg-slate-900 */
+  --card-foreground: #f8fafc;
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+  --primary: #2dd4bf;                           /* sonar teal-400 */
+  --primary-foreground: #020617;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;                 /* slate-400 subtitles */
+  --accent: #334155;
+  --accent-foreground: #f8fafc;
+  --destructive: #f43f5e;                       /* threat rose-500 */
+  --destructive-foreground: #020617;
+  --border: #1e293b;                            /* crisp border-slate-800 */
+  --input: #1e293b;
+  --ring: #2dd4bf;
+
+  --surface: #090d16;
+  --surface-2: #1e293b;
+  --surface-3: #334155;
+
+  --accent-cyan: #2dd4bf;                       /* sonar teal-400 */
+  --accent-cyan-glow: #14b8a6;
+  --safe: #2dd4bf;                              /* sonar teal-400 safe route */
+  --danger: #f43f5e;                            /* glowing rose threat */
+  --agent-geo: #f59e0b;                         /* amber threat accent */
+  --agent-log: #2dd4bf;                         /* sonar teal accent */
+  --agent-proc: #10b981;                        /* emerald accent */
+  --grid-line: #1e293b;
+
+  --map-bg: #020617;
+  --land-fill: #0f172a;
+  --land-stroke: #1e293b;
+
+  --neon-glow-cyan:  none;
+  --neon-glow-safe:  none;
+  --neon-glow-danger:none;
+  --card-shadow: none;                          /* Crisp solid cards with no outer glowing drop-shadow */
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  :root:not(.dark) body {
+    background-color: #f8fafc;
+  }
+  .dark body {
+    background-color: #020617;
+  }
+}
+
+/* ---------- Utilities & Component Animations ---------- */
+
+@utility panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  position: relative;
+}
+
+@utility panel-neon {
+  /* No neon glows on card containers */
+  box-shadow: var(--card-shadow);
+}
+@utility panel-neon-safe {
+  box-shadow: var(--card-shadow);
+}
+@utility panel-neon-danger {
+  box-shadow: var(--card-shadow);
+}
+
+@utility glow-cyan {
+  box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.4);
+}
+
+/* Glowing Border for Primary Execute Button */
+.gradient-border-wrapper {
+  position: relative;
+  border-radius: 0.5rem;
+  padding: 2px;
+  background: linear-gradient(90deg, #00f5d4, #10b981, #3b82f6, #00f5d4);
+  background-size: 300% 100%;
+  animation: gradient-spin 4s linear infinite;
+  box-shadow: 0 0 15px rgba(0, 245, 212, 0.4);
+  transition: all 0.3s ease;
+}
+
+.gradient-border-wrapper:hover {
+  box-shadow: 0 0 25px rgba(0, 245, 212, 0.7);
+  transform: translateY(-1px);
+}
+
+@keyframes gradient-spin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 245, 212, 0.03) 3px
+  );
+}
+
+@utility neon-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 245, 212, 0.6),
+    transparent
+  );
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+}
+
+@utility text-neon-cyan {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+}
+@utility text-neon-safe {
+  color: var(--safe);
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+@utility text-neon-danger {
+  color: var(--danger);
+  text-shadow: 0 0 12px rgba(244, 63, 94, 0.7);
+}
+
+@utility scanner-sweep {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(0, 245, 212, 0.15) 50%,
+      transparent 60%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: sweep 2.2s linear infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(3);   opacity: 0; }
+}
+@keyframes dash-flow  { to { stroke-dashoffset: -240; } }
+@keyframes dash-flow-safe { to { stroke-dashoffset: -320; } }
+@keyframes tag-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.5), 0 0 12px rgba(244, 63, 94, 0.4); }
+  50%     { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0), 0 0 18px rgba(244, 63, 94, 0.6); }
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes neon-breath {
+  0%,100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5), 0 0 10px rgba(16, 185, 129, 0.6); }
+  50%     { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0), 0 0 22px rgba(16, 185, 129, 0.8); }
+}

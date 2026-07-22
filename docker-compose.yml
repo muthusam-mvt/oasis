@@ -1,0 +1,65 @@
+version: "3.9"
+
+# GeoShield // Energy — Full Stack Docker Compose
+#
+# Usage:
+#   1. Copy .env.example to .env and fill in your secrets
+#   2. Run: docker-compose up --build
+#   3. Access the dashboard at: http://localhost
+#
+# Services:
+#   frontend       — Nginx serving the React SPA on port 80
+#   backend-command — FastAPI orchestration API on port 8000
+#   backend-risk    — FastAPI risk engine on port 8001
+
+services:
+  # ── Frontend (React SPA served via Nginx) ────────────────────────────────
+  frontend:
+    build:
+      context: ./oasis_frontend/geoshield-orchestrator
+      dockerfile: Dockerfile.frontend
+      args:
+        # In Docker networking, the frontend calls the backend via the
+        # service name. For external access, override this with your
+        # deployed backend URL.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "80:80"
+    depends_on:
+      - backend-command
+    restart: unless-stopped
+
+  # ── Backend Command Center (Primary API + LangGraph + Gemini) ────────────
+  backend-command:
+    build:
+      context: ./OASIS_Unified_Backend/OASIS_Unified_Backend
+      dockerfile: Dockerfile.backend_command
+    ports:
+      - "8000:8000"
+    environment:
+      - NEO4J_URI=${NEO4J_URI}
+      - NEO4J_USER=${NEO4J_USER}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # ── Backend Risk Engine (Routing + XGBoost) ───────────────────────────────
+  backend-risk:
+    build:
+      context: ./OASIS_Unified_Backend/OASIS_Unified_Backend
+      dockerfile: Dockerfile.backend_risk
+    ports:
+      - "8001:8001"
+    environment:
+      - NEO4J_URI=${NEO4J_URI}
+      - NEO4J_USER=${NEO4J_USER}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+    restart: unless-stopped

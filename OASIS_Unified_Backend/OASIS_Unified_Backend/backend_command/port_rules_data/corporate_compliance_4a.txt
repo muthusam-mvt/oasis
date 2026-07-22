@@ -1,0 +1,4 @@
+[GEOSHIELD-ENERGY ENTERPRISE COMPLIANCE MANUAL]
+SECTION: Supply Chain Risk Management (SCRM)
+RULE IDENTITY: Corporate Compliance Rule 4A
+CONTRACTUAL MANDATE: If an active maritime threat forces a tactical cargo rerouting or port diversion that extends the documented bill of lading delivery time window by more than 10 calendar days, the procurement team must step in. The agent must automatically trigger an emergency clause requiring the shipping Incoterms to be renegotiated from FOB (Free On Board) or CFR (Cost and Freight) directly to CIF (Cost, Insurance, and Freight). This legal restructuring shifts the active financial and environmental liability of the crude oil cargo directly onto the external supplier until the ship hits its final Indian port limits.

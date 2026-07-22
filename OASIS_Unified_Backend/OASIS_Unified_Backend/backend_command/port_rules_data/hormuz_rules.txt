@@ -1,0 +1,4 @@
+[EMERGENCY BYPASS PROTOCOLS]
+LOCATION: Strait of Hormuz Corridor (Arabian Gulf)
+OPERATIONAL METRICS: The corridor handles approximately 20 to 21 million barrels of crude petroleum daily. 
+FAILSAFE INFRASTRUCTURE: In the event of total or near-total physical containment or blockades within the Strait, GeoShield operations must immediately request capacity allocations from the Abu Dhabi Crude Oil Pipeline (ADCOP). The pipeline has an ultimate nominal capacity of 1.8 million barrels per day. Due to current long-term pre-allocations, emergency spot volume for GeoShield-Energy is strictly capped at 450,000 barrels per day, requiring a minimum 72-hour mobilization notice.

@@ -1,0 +1,4 @@
+[DIVERSION TRANSIT GUIDELINES]
+LOCATION: Cape of Good Hope Route (South Africa Routing Alternate)
+LOGISTICS OVERHEADS: Rerouting commercial crude carriers around the southern tip of Africa bypasses the Red Sea completely, reducing active tactical threat probability to zero. 
+METRIC PENALTIES: The journey adds an additional 4,500 to 5,500 nautical miles to standard voyages bound for western ports or West Coast India refineries. This operational shift extends absolute transit duration by 12 to 16 calendar days depending on vessel cruising speed (optimized at 14 knots). Fuel consumption expands by an estimated 20% to 25% (roughly 350 metric tons of low-sulfur fuel oil), introducing an average spot-freight cost premium of $2.2 million per transit.

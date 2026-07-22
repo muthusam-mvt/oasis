@@ -1,0 +1,12 @@
+{
+  "entity_labels": [
+    "CHOKEPOINT",
+    "MILITARY_VESSEL",
+    "ATTACK_TYPE",
+    "COMMODITY"
+  ],
+  "n_train": 680,
+  "n_dev": 120,
+  "best_f1": 1.0,
+  "model_path": "C:\\Users\\Muthusam\\OneDrive\\Desktop\\Muthusam\\OASIS_Data_Pipeline\\data_pipeline\\models\\ner_v1"
+}

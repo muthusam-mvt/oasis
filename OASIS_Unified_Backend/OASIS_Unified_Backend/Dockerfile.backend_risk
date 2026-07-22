@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy only the risk backend (secrets injected at runtime via env vars)
+COPY backend_risk/ ./backend_risk/
+
+WORKDIR /app/backend_risk
+
+EXPOSE 8001
+
+CMD ["uvicorn", "main_quant:app", "--host", "0.0.0.0", "--port", "8001"]

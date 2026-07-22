@@ -1,0 +1,54 @@
+# GeoShield // Energy — Root gitignore
+# Covers both frontend and backend subdirectories.
+
+# ── Secrets (CRITICAL — never commit) ─────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Frontend ───────────────────────────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+*.local
+
+# ── Python / Backend ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# ChromaDB data
+chroma_db/
+
+# Local Neo4j database
+*.db
+
+# ── Logs ───────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── OS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor ─────────────────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
